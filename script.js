@@ -24,3 +24,24 @@ export function filterFridayNight(events) {
     return (day === 5 && seconds >= 61200) || (day === 6 && seconds < 14400);
   });
 }
+
+export function getLongestStreak(events) {
+  if (events.length === 0) return null;
+  let bestSong = events[0].song_id;
+  let bestCount = 1;
+  let currentSong = events[0].song_id;
+  let currentCount = 1;
+  for (let i = 1; i < events.length; i++) {
+    if (events[i].song_id === currentSong) {
+      currentCount++;
+    } else {
+      currentSong = events[i].song_id;
+      currentCount = 1;
+    }
+    if (currentCount > bestCount) {
+      bestSong = currentSong;
+      bestCount = currentCount;
+    }
+  }
+  return { song_id: bestSong, count: bestCount };
+}
