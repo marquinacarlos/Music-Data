@@ -1,5 +1,13 @@
 import { getUserIDs, getListenEvents, getSong } from "./data.js";
 
+/**
+ * Groups items by a key and sums their weights, returning the key with the highest total.
+ * Used for Q1-Q4: most listened song/artist by count or by listening time.
+ * @param {Array} items - Array of items to process (e.g. listen events).
+ * @param {Function} keyFn - Extracts the grouping key from each item (e.g. song_id, artist name).
+ * @param {Function} weightFn - Returns the weight for each item (1 for count, duration_seconds for time).
+ * @returns {*} The key with the highest accumulated weight, or null if items is empty.
+ */
 export function getMostFrequent(items, keyFn, weightFn) {
   const totals = new Map();
   for (const item of items) {
@@ -17,6 +25,13 @@ export function getMostFrequent(items, keyFn, weightFn) {
   return bestKey;
 }
 
+/**
+ * Filters listen events to only those on Friday nights (Friday 17:00 to Saturday 04:00).
+ * Friday = day 5 with seconds_since_midnight >= 61200 (17h).
+ * Saturday = day 6 with seconds_since_midnight < 14400 (4h).
+ * @param {Array} events - Array of listen events with timestamp and seconds_since_midnight.
+ * @returns {Array} Filtered events that fall within Friday night hours.
+ */
 export function filterFridayNight(events) {
   return events.filter((event) => {
     const day = new Date(event.timestamp).getDay();
@@ -25,6 +40,12 @@ export function filterFridayNight(events) {
   });
 }
 
+/**
+ * Finds the longest consecutive streak of the same song in the events array.
+ * Events must be sorted chronologically (as provided by getListenEvents).
+ * @param {Array} events - Sorted array of listen events.
+ * @returns {{ song_id: string, count: number } | null} The song with the longest streak, or null if empty.
+ */
 export function getLongestStreak(events) {
   if (events.length === 0) return null;
   let bestSong = events[0].song_id;
@@ -46,6 +67,12 @@ export function getLongestStreak(events) {
   return { song_id: bestSong, count: bestCount };
 }
 
+/**
+ * Finds songs that were listened to on every single day the user had activity.
+ * Groups events by date, collects each day's song set, then intersects all sets.
+ * @param {Array} events - Array of listen events with timestamp and song_id.
+ * @returns {string[]} Array of song_ids present on every day (may be empty).
+ */
 export function getEverydaySongs(events) {
   if (events.length === 0) return [];
   const songsByDate = new Map();
@@ -61,6 +88,14 @@ export function getEverydaySongs(events) {
   );
 }
 
+/**
+ * Returns the top N genres by number of listens.
+ * If fewer than N genres exist, returns all of them.
+ * @param {Array} events - Array of listen events.
+ * @param {Function} getSongFn - Function to resolve a song_id into a song object.
+ * @param {number} [n=3] - Maximum number of genres to return.
+ * @returns {{ genre: string, count: number }[]} Top genres sorted by listen count descending.
+ */
 export function getTopGenres(events, getSongFn, n = 3) {
   const counts = new Map();
   for (const event of events) {
@@ -73,11 +108,17 @@ export function getTopGenres(events, getSongFn, n = 3) {
     .map(([genre, count]) => ({ genre, count }));
 }
 
+/** Formats a song_id as "Artist - Title" for display. */
 function songLabel(songId) {
   const s = getSong(songId);
   return `${s.artist} - ${s.title}`;
 }
 
+/**
+ * Renders all applicable questions and answers for a given user into the #results section.
+ * Hides questions that don't apply (no Friday listens, no everyday songs).
+ * Shows a "no data" message for users with 0 events.
+ */
 function renderUser(userId) {
   const results = document.getElementById("results");
   const events = getListenEvents(userId);
