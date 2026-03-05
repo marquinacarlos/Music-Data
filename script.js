@@ -45,3 +45,18 @@ export function getLongestStreak(events) {
   }
   return { song_id: bestSong, count: bestCount };
 }
+
+export function getEverydaySongs(events) {
+  if (events.length === 0) return [];
+  const songsByDate = new Map();
+  for (const event of events) {
+    const date = event.timestamp.slice(0, 10);
+    if (!songsByDate.has(date)) songsByDate.set(date, new Set());
+    songsByDate.get(date).add(event.song_id);
+  }
+  const dates = [...songsByDate.values()];
+  const firstDay = dates[0];
+  return [...firstDay].filter((songId) =>
+    dates.every((daySongs) => daySongs.has(songId))
+  );
+}
