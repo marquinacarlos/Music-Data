@@ -16,3 +16,11 @@ export function getMostFrequent(items, keyFn, weightFn) {
   }
   return bestKey;
 }
+
+export function filterFridayNight(events) {
+  return events.filter((event) => {
+    const day = new Date(event.timestamp).getDay();
+    const seconds = event.seconds_since_midnight;
+    return (day === 5 && seconds >= 61200) || (day === 6 && seconds < 14400);
+  });
+}
