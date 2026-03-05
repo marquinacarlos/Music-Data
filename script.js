@@ -60,3 +60,15 @@ export function getEverydaySongs(events) {
     dates.every((daySongs) => daySongs.has(songId))
   );
 }
+
+export function getTopGenres(events, getSongFn, n = 3) {
+  const counts = new Map();
+  for (const event of events) {
+    const genre = getSongFn(event.song_id).genre;
+    counts.set(genre, (counts.get(genre) || 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, Math.min(n, counts.size))
+    .map(([genre, count]) => ({ genre, count }));
+}
