@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 20px;
+  background-color: #008080;
+  color: #000;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 20px;
+  text-align: center;
+  color: #ff00ff;
+  background: #000;
+  border: 3px outset #c0c0c0;
+  padding: 16px;
+  text-shadow: 2px 2px #000080;
+  letter-spacing: 2px;
+}
+
+.selector-bar {
+  margin-top: 16px;
+  background: #c0c0c0;
+  border: 3px outset #fff;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selector-bar label {
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.selector-bar select {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  background: #fff;
+  border: 2px inset #808080;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.card {
+  background: #c0c0c0;
+  border: 3px outset #fff;
+  padding: 12px 16px;
+  margin-top: 12px;
+}
+
+.card h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #000080;
+  border-bottom: 2px dotted #808080;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.card p,
+.card li {
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.card ul,
+.card ol {
+  padding-left: 24px;
+}
+
+.card ol {
+  list-style: decimal;
+}
+
+.card ul {
+  list-style: square;
+}
+
+.no-data {
+  background: #c0c0c0;
+  border: 3px outset #fff;
+  padding: 16px;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 22px;
+  color: #800000;
+}
+
+.marquee {
+  background: #000;
+  color: #00ff00;
+  padding: 6px 0;
+  margin-top: 16px;
+  overflow: hidden;
+  border: 2px inset #808080;
+  font-size: 18px;
+  text-align: center;
+}
+
+::selection {
+  background: #000080;
+  color: #fff;
+}
