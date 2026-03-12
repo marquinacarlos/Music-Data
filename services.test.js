@@ -6,11 +6,11 @@ import {
   getLongestStreak,
   getEverydaySongs,
   getTopGenres,
-} from "./script.js";
+} from "./services.js";
 
 function songLabel(songId) {
-  const s = getSong(songId);
-  return `${s.artist} - ${s.title}`;
+  const song = getSong(songId);
+  return `${song.artist} - ${song.title}`;
 }
 
 describe("getMostFrequent", () => {
